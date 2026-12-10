@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up DrayTek Vigor",
+        "description": "SNMP must be enabled on the router: System Maintenance → SNMP, enabled, version v1/v2c, community set. Home Assistant must reach the router on UDP 161.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "SNMP port",
+          "community": "SNMP community",
+          "name": "Instance name (optional)"
+        },
+        "data_description": {
+          "host": "For example 192.168.10.1",
+          "community": "Defaults to public unless changed on the router",
+          "name": "Leave empty to use the router's sysName"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No SNMP answer. Check IP, port, community and the SNMP setting on the router.",
+      "no_data": "The agent answered but returned no system data.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This router is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adjust DrayTek Vigor",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "interface_filter": "Interface filter"
+        },
+        "data_description": {
+          "scan_interval": "5 to 3600 seconds, default 30",
+          "interface_filter": "Part of the interface name to monitor (default: wan). Leave empty for all interfaces."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "uptime": {
+        "name": "Uptime"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "build_date": {
+        "name": "Firmware build date"
+      },
+      "country": {
+        "name": "Country"
+      },
+      "memory_usage": {
+        "name": "Memory usage"
+      },
+      "vpn_tunnels": {
+        "name": "Active VPN tunnels"
+      },
+      "interface_rx_bytes": {
+        "name": "{interface} received"
+      },
+      "interface_tx_bytes": {
+        "name": "{interface} sent"
+      },
+      "interface_rx_rate": {
+        "name": "{interface} download rate"
+      },
+      "interface_tx_rate": {
+        "name": "{interface} upload rate"
+      },
+      "interface_speed": {
+        "name": "{interface} link speed"
+      }
+    },
+    "binary_sensor": {
+      "interface_link": {
+        "name": "{interface} link"
+      }
+    }
+  }
+}

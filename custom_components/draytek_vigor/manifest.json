@@ -1,0 +1,12 @@
+{
+  "domain": "draytek_vigor",
+  "name": "DrayTek Vigor (SNMP)",
+  "codeowners": ["@ramon-pfeiffer"],
+  "config_flow": true,
+  "documentation": "https://git.ramon-pfeiffer.de/ramon/draytek-vigor",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://git.ramon-pfeiffer.de/ramon/draytek-vigor/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

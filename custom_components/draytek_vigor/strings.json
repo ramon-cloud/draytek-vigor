@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DrayTek Vigor einrichten",
+        "description": "SNMP muss am Router eingeschaltet sein: System Maintenance → SNMP, SNMP aktiviert, Version v1/v2c, Community gesetzt. Home Assistant muss den Router auf UDP 161 erreichen.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "SNMP-Port",
+          "community": "SNMP-Community",
+          "name": "Name der Instanz (optional)"
+        },
+        "data_description": {
+          "host": "Zum Beispiel 192.168.10.1",
+          "community": "Standard ist public, sofern am Router nicht geaendert",
+          "name": "Leer lassen, dann wird der sysName des Routers verwendet"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine SNMP-Antwort. IP, Port, Community und die SNMP-Freigabe am Router pruefen.",
+      "no_data": "Der Agent hat geantwortet, liefert aber keine Systemdaten.",
+      "unknown": "Unerwarteter Fehler, Details stehen im Log."
+    },
+    "abort": {
+      "already_configured": "Dieser Router ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DrayTek Vigor anpassen",
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "interface_filter": "Interface-Filter"
+        },
+        "data_description": {
+          "scan_interval": "5 bis 3600 Sekunden, Standard 30",
+          "interface_filter": "Teil des Interface-Namens, der ueberwacht wird (Standard: wan). Leer lassen fuer alle Interfaces."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "uptime": {
+        "name": "Betriebszeit"
+      },
+      "model": {
+        "name": "Modell"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "build_date": {
+        "name": "Firmware-Datum"
+      },
+      "country": {
+        "name": "Land"
+      },
+      "memory_usage": {
+        "name": "Speicherauslastung"
+      },
+      "vpn_tunnels": {
+        "name": "Aktive VPN-Tunnel"
+      },
+      "interface_rx_bytes": {
+        "name": "{interface} Empfangen"
+      },
+      "interface_tx_bytes": {
+        "name": "{interface} Gesendet"
+      },
+      "interface_rx_rate": {
+        "name": "{interface} Download-Rate"
+      },
+      "interface_tx_rate": {
+        "name": "{interface} Upload-Rate"
+      },
+      "interface_speed": {
+        "name": "{interface} Link-Geschwindigkeit"
+      }
+    },
+    "binary_sensor": {
+      "interface_link": {
+        "name": "{interface} Verbindung"
+      }
+    }
+  }
+}
