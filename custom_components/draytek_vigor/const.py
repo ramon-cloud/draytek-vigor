@@ -51,3 +51,12 @@ DRAYTEK_SCALARS = (
     OID_LAN_MAC,
     OID_COUNTRY_CODE,
 )
+
+# --- Selbstupdate (GitLab) -----------------------------------------------
+# HACS/Marketplace liest nur GitHub; die Update-Entitaet nutzt stattdessen
+# die Release-API dieses GitLab-Projekts. Fuer Installationen ausserhalb
+# des LANs auf die oeffentliche URL umstellen:
+#   GITLAB_BASE = "https://gitlab.ramon-pfeiffer.de"
+GITLAB_BASE = "http://192.168.10.126"
+GITLAB_PROJECT_ENC = "ramon%2Fdraytek-vigor"
+REPO_URL = f"{GITLAB_BASE}/ramon/draytek-vigor"

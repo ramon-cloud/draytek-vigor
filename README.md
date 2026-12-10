@@ -41,10 +41,31 @@ der Router wird nicht verändert (read-only).
 3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → „DrayTek Vigor (SNMP)“**.
 4. IP, Port (161), Community und optional einen Namen eintragen.
 
-### HACS (eigenes Repository)
+### HACS / Marketplace
 
-Repository als *Custom Repository* vom Typ *Integration* hinzufügen, installieren,
-neu starten, dann wie oben einrichten.
+Der Marketplace (HACS-Nachfolger) akzeptiert **nur GitHub-Repositories**. Dieses
+Projekt liegt in GitLab (`gitlab.ramon-pfeiffer.de/ramon/draytek-vigor`) und
+lässt sich dort nicht als Custom Repository eintragen
+(`invalid_format` / „Could not read a GitHub repository“). Zwei Wege:
+
+- **GitHub-Spiegel:** Repo dorthin spiegeln und `owner/repo` in HACS eintragen.
+- **Update-Entität (eingebaut ab 1.1.0):** Die Integration liest die Releases
+  direkt aus GitLab und installiert neue Versionen auf Knopfdruck –
+  Entität `update.draytek_vigor_snmp_integration` (Gerät „DrayTek Vigor (SNMP)“,
+  Prüfung alle 6 h, Release-Notes und Installieren-Knopf).
+
+### Installation aus GitLab ohne HACS
+
+```bash
+TMP=$(mktemp -d)
+curl -fsSL "http://192.168.10.126/api/v4/projects/ramon%2Fdraytek-vigor/repository/archive.tar.gz?sha=1.1.0" \
+  | tar -xz -C "$TMP"
+rm -rf /config/custom_components/draytek_vigor
+mv "$TMP"/*/custom_components/draytek_vigor /config/custom_components/
+```
+
+Oder das ZIP-Asset aus dem Release herunterladen und `custom_components/draytek_vigor`
+nach `/config/custom_components/` kopieren. Danach Home Assistant neu starten.
 
 ## Optionen
 
@@ -91,6 +112,7 @@ custom_components/draytek_vigor/
   snmp.py            SNMPv2c-Client (GET/GETNEXT/GETBULK, BER selbst kodiert)
   sensor.py          Sensoren (Router + je Interface)
   binary_sensor.py   Verbindungsstatus je Interface
+  update.py          Update-Entitaet (GitLab-Releases, Installation)
   entity.py          gemeinsame Gerätebasis
   strings.json, translations/de.json, translations/en.json
   brand/             icon.png / logo.png (+ @2x) – lokale Markenbilder ab HA 2026.3

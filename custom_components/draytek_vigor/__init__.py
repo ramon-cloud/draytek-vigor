@@ -26,7 +26,11 @@ from .snmp import SnmpClient
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.SENSOR,
+    Platform.BINARY_SENSOR,
+    Platform.UPDATE,
+]
 
 
 def scan_interval(entry: ConfigEntry) -> int:
