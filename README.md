@@ -1,5 +1,7 @@
 # DrayTek Vigor (SNMP) – Home-Assistant-Integration
 
+[![Integration in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=draytek_vigor)
+
 Custom-Integration für DrayTek-Router, entwickelt für den **Vigor 2962**, läuft
 aber auf jedem Vigor, der SNMP (v1/v2c) spricht. Alles wird über SNMP gelesen –
 der Router wird nicht verändert (read-only).
