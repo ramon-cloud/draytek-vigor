@@ -45,16 +45,19 @@ der Router wird nicht verändert (read-only).
 
 ### HACS / Marketplace
 
-Der Marketplace (HACS-Nachfolger) akzeptiert **nur GitHub-Repositories**. Dieses
-Projekt liegt in GitLab (`gitlab.ramon-pfeiffer.de/ramon/draytek-vigor`) und
-lässt sich dort nicht als Custom Repository eintragen
-(`invalid_format` / „Could not read a GitHub repository“). Zwei Wege:
+Das Projekt liegt auf GitHub (`github.com/ramon-cloud/draytek-vigor`), die
+Quelle bleibt GitLab. Der Marketplace (früher HACS) liest ausschließlich die
+GitHub-Seite; dorthin spiegelt GitLab jeden Push und jeden Tag.
 
-- **GitHub-Spiegel:** Repo dorthin spiegeln und `owner/repo` in HACS eintragen.
-- **Update-Entität (eingebaut ab 1.1.0):** Die Integration liest die Releases
-  direkt aus GitLab und installiert neue Versionen auf Knopfdruck –
-  Entität `update.draytek_vigor_snmp_integration` (Gerät „DrayTek Vigor (SNMP)“,
-  Prüfung alle 6 h, Release-Notes und Installieren-Knopf).
+1. **Einstellungen → Marketplace → Drei-Punkte-Menü → Benutzerdefinierte
+   Repositories** öffnen.
+2. `https://github.com/ramon-cloud/draytek-vigor` als Kategorie
+   **Integration** eintragen.
+3. Installieren bzw. später aktualisieren – alles über den Marketplace.
+
+Die Integration bringt **keine eigene Update-Entität** mehr mit (bis 1.1.1 war
+das anders); Updates laufen ausschließlich über den Marketplace. Nach einer
+neuen Version Home Assistant neu starten.
 
 ### Installation aus GitLab ohne HACS
 
@@ -114,7 +117,6 @@ custom_components/draytek_vigor/
   snmp.py            SNMPv2c-Client (GET/GETNEXT/GETBULK, BER selbst kodiert)
   sensor.py          Sensoren (Router + je Interface)
   binary_sensor.py   Verbindungsstatus je Interface
-  update.py          Update-Entitaet (GitLab-Releases, Installation)
   entity.py          gemeinsame Gerätebasis
   strings.json, translations/de.json, translations/en.json
   brand/             icon.png / logo.png (+ @2x) – lokale Markenbilder ab HA 2026.3
