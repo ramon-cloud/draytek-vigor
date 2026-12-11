@@ -1,14 +1,25 @@
-# Erzeugt bei jedem Tag-Push ein GitHub-Release.
-# HACS liest Versionen ausschliesslich aus GitHub-Releases; der
-# GitLab-Push-Mirror uebertraegt nur Commits und Tags.
+# Erzeugt GitHub-Releases aus Tags.
+#
+# Hintergrund: Der GitLab-Push-Mirror uebertraegt Commits und Tags, aber
+# Tag-Pushes, die der Mirror ausloest, starten hier keinen Workflow.
+# Deshalb laeuft zusaetzlich alle 30 Minuten ein Abgleich, der fuer jeden
+# Tag ohne Release ein Release anlegt. Ein normaler Tag-Push und der
+# manuelle Start ueber "Run workflow" gehen weiterhin sofort.
 name: Release
 
 on:
   push:
     tags: ["*"]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -17,7 +28,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Release anlegen
-        uses: softprops/action-gh-release@v2
-        with:
-          generate_release_notes: true
+          fetch-tags: true
+
+      - name: Fehlende Releases anlegen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet
+          gh release list --limit 500 --json tagName --jq '.[].tagName' | sort > /tmp/have.txt
+          created=0
+          while IFS= read -r tag; do
+            [ -z "$tag" ] && continue
+            if ! grep -qxF "$tag" /tmp/have.txt; then
+              echo "Lege Release fuer $tag an"
+              gh release create "$tag" --generate-notes --verify-tag
+              created=$((created + 1))
+            fi
+          done < <(git tag -l)
+          echo "Neu angelegte Releases: $created"
