@@ -1,0 +1,23 @@
+# Erzeugt bei jedem Tag-Push ein GitHub-Release.
+# HACS liest Versionen ausschliesslich aus GitHub-Releases; der
+# GitLab-Push-Mirror uebertraegt nur Commits und Tags.
+name: Release
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release anlegen
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
